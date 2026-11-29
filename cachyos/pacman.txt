@@ -5,6 +5,7 @@ alsa-firmware
 alsa-plugins
 alsa-utils
 android-tools
+antigravity-cli
 ark
 audacity
 augustus
