@@ -37,6 +37,7 @@ cachyos-nord-kde-theme-git
 cachyos-packageinstaller
 cachyos-plymouth-bootanimation
 cachyos-plymouth-theme
+cachyos-recovery
 cachyos-wallpapers
 cachyos-zsh-config
 cantarell-fonts
@@ -94,6 +95,7 @@ gst-plugin-pipewire
 gst-plugins-bad
 gst-plugins-ugly
 gutenprint
+gvfs-mtp
 gwenview
 haruna
 hdparm
