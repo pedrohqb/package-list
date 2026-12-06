@@ -62,7 +62,6 @@ dnsmasq
 dolphin
 duf
 efitools
-epic-games-launcher-bin
 ethtool
 evolution
 evolution-ews
