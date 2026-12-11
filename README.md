@@ -27,7 +27,7 @@ Os comandos funcionam tanto no **fish** quanto no **bash**, salvo onde indicado.
 
 #### 1. Instalar o CachyOS e clonar este repositório
 
-Instale o CachyOS com KDE Plasma, bootloader Limine e sistema de arquivos Btrfs (os padrões do instalador) e, depois do primeiro boot:
+Instale o CachyOS com KDE Plasma, bootloader Limine e sistema de arquivos Btrfs (os padrões do instalador), deixando marcados os grupos de pacotes que já vêm marcados (ver [Observações](#observações)) e, depois do primeiro boot:
 
 ```sh
 sudo pacman -Syu git
@@ -84,7 +84,7 @@ xargs -a flatpak.txt flatpak install -y
 - **Drivers:** a lista não traz microcódigo nem nenhum dos pacotes dos perfis do [`chwd`](https://github.com/CachyOS/chwd/tree/master/profiles) (drivers de vídeo, Mesa, firmwares específicos, ferramentas de VM, de notebooks e portáteis, SDKs de IA), para servir em qualquer máquina. O instalador do CachyOS (via `chwd`) já instala os adequados ao hardware de cada computador. Os padrões excluídos estão em `exclude.txt`; para excluir outro pacote, acrescente uma linha ali.
 - **Base, boot e sistema de arquivos:** a lista não traz a base que o [instalador](https://github.com/CachyOS/cachyos-calamares) sempre instala (`base`, kernels, keyrings e mirrorlists do CachyOS, ferramentas de sistemas de arquivos etc.) nem os pacotes que ele acrescenta conforme o bootloader e o sistema de arquivos escolhidos (Limine, GRUB, rEFInd ou systemd-boot; Btrfs com snapper, ZFS ou bcachefs). Assim a lista serve com qualquer combinação, e o instalador põe os pacotes certos para cada uma.
 - **Pacotes de fábrica:** a lista também não traz o que o instalador põe por padrão numa instalação com KDE Plasma: os grupos marcados de fábrica na tela de pacotes (pacotes do CachyOS, configuração do shell, "Base-devel + Common packages", Firefox e Plymouth) e o grupo do KDE Plasma, conforme o [`netinstall.yaml`](https://github.com/CachyOS/cachyos-calamares/blob/cachyos/src/modules/netinstall/netinstall.yaml) que o instalador da ISO usa. Por isso, na instalação, deixe esses grupos marcados. Se o instalador mudar o que vem de fábrica, atualize o `exclude.txt`.
-- **Serviços:** a lista só reinstala pacotes. Serviços (`libvirtd`, `ufw`, `bluetooth`, `cups`, `waydroid-container` etc.) e configurações precisam ser habilitados/restaurados à parte. O Waydroid também precisa baixar a imagem do Android uma vez, com `sudo waydroid init` (ou `sudo waydroid init -s GAPPS`, para ter a Play Store); ele roda numa sessão Wayland, e os kernels do CachyOS já trazem o binder. O `systemd-oomd` já vem ativo nas instalações feitas a partir da ISO 26.11; numa instalação anterior, ative-o com `sudo systemctl enable --now systemd-oomd`.
+- **Serviços:** a lista só reinstala pacotes. Serviços (`libvirtd`, `ufw`, `bluetooth`, `cups`, `waydroid-container` etc.) e configurações precisam ser habilitados ou restaurados à parte.
 
 ### Atualizar as listas
 
