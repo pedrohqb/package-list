@@ -17,7 +17,7 @@ Os comandos funcionam tanto no **fish** quanto no **bash**, salvo onde indicado.
 | Arquivo | O que contém | Comando que gerou |
 |---|---|---|
 | `pacman.txt` | Pacotes instalados explicitamente a partir de repositórios (Arch, CachyOS **e Chaotic-AUR**), sem drivers | `pacman -Qqen \| grep -vxEf exclude.txt` |
-| `exclude.txt` | Padrões (regex) que ficam fora do `pacman.txt`: o microcódigo, a base que o instalador do CachyOS sempre instala e todos os pacotes que o `chwd` instala conforme o hardware | — |
+| `exclude.txt` | Padrões (regex) que ficam fora do `pacman.txt`: o microcódigo, a base que o instalador do CachyOS sempre instala, os pacotes que ele instala por padrão com o KDE Plasma e todos os pacotes que o `chwd` instala conforme o hardware | — |
 | `aur.txt` | Pacotes fora de qualquer repositório configurado (AUR compilado localmente) | `pacman -Qqem` |
 | `flatpak.txt` | Aplicativos Flatpak (sem runtimes) e as extensões de driver do Tessera | ver [Atualizar as listas](#atualizar-as-listas) |
 
@@ -45,7 +45,7 @@ Siga as instruções oficiais de instalação do Chaotic-AUR: <https://aur.chaot
 sudo pacman -S --needed - < pacman.txt
 ```
 
-O `--needed` pula o que já veio com a instalação (os grupos de pacotes marcados por padrão no instalador, por exemplo).
+O `--needed` pula o que, por acaso, já veio com a instalação.
 
 Se algum pacote tiver saído dos repositórios desde o backup, o pacman aborta tudo com `target not found`. Nesse caso, veja quais faltam e instale só os disponíveis:
 
@@ -83,6 +83,7 @@ xargs -a flatpak.txt flatpak install -y
 
 - **Drivers:** a lista não traz microcódigo nem nenhum dos pacotes dos perfis do [`chwd`](https://github.com/CachyOS/chwd/tree/master/profiles) (drivers de vídeo, Mesa, firmwares específicos, ferramentas de VM, de notebooks e portáteis, SDKs de IA), para servir em qualquer máquina. O instalador do CachyOS (via `chwd`) já instala os adequados ao hardware de cada computador. Os padrões excluídos estão em `exclude.txt`; para excluir outro pacote, acrescente uma linha ali.
 - **Base, boot e sistema de arquivos:** a lista não traz a base que o [instalador](https://github.com/CachyOS/cachyos-calamares) sempre instala (`base`, kernels, keyrings e mirrorlists do CachyOS, ferramentas de sistemas de arquivos etc.) nem os pacotes que ele acrescenta conforme o bootloader e o sistema de arquivos escolhidos (Limine, GRUB, rEFInd ou systemd-boot; Btrfs com snapper, ZFS ou bcachefs). Assim a lista serve com qualquer combinação, e o instalador põe os pacotes certos para cada uma.
+- **Pacotes de fábrica:** a lista também não traz o que o instalador põe por padrão numa instalação com KDE Plasma: os grupos marcados de fábrica na tela de pacotes (pacotes do CachyOS, configuração do shell, "Base-devel + Common packages", Firefox e Plymouth) e o grupo do KDE Plasma, conforme o [`netinstall.yaml`](https://github.com/CachyOS/cachyos-calamares/blob/cachyos/src/modules/netinstall/netinstall.yaml) que o instalador da ISO usa. Por isso, na instalação, deixe esses grupos marcados. Se o instalador mudar o que vem de fábrica, atualize o `exclude.txt`.
 - **Serviços:** a lista só reinstala pacotes. Serviços (`libvirtd`, `ufw`, `bluetooth`, `cups`, `waydroid-container` etc.) e configurações precisam ser habilitados/restaurados à parte. O Waydroid também precisa baixar a imagem do Android uma vez, com `sudo waydroid init` (ou `sudo waydroid init -s GAPPS`, para ter a Play Store); ele roda numa sessão Wayland, e os kernels do CachyOS já trazem o binder. O `systemd-oomd` já vem ativo nas instalações feitas a partir da ISO 26.11; numa instalação anterior, ative-o com `sudo systemctl enable --now systemd-oomd`.
 
 ### Atualizar as listas
