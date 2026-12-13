@@ -1,5 +1,7 @@
 # package-list
 
+> **Projeto arquivado (dezembro de 2026).** Não uso mais o CachyOS. As listas ficam como registro e não serão mais atualizadas.
+
 Listas dos pacotes instalados nos meus sistemas, para reinstalar tudo rapidamente depois de uma instalação limpa. Cada sistema tem sua própria pasta.
 
 | Pasta | Sistema | Conteúdo |
